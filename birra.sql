@@ -68,3 +68,57 @@ insert into sirve values
 	('Pool', 'Alemana'),
 	('Pool', 'Negra'),
 	('14', 'Alemana');
+
+
+
+--ejercicio 2a.  Los nombres de todos los bares.
+
+SELECT bar FROM sirve s
+	GROUP BY bar;
+
+--ejercicio 2b. Los nombres de todes les bebedores.
+
+SELECT bebedore FROM frecuenta
+	GROUP BY bebedore;
+
+--ejercicio 2c. Las cervezas que le gustan a Barney y que son servidas en el bar Rockeria.
+
+
+SELECT cerveza 
+FROM sirve
+WHERE bar = 'Rockeria'
+  AND cerveza IN (
+      SELECT cerveza 
+      FROM gusta
+      WHERE bebedore = 'Barney'
+  );
+
+-- ejercicio 2d. Los bares que sirven todas las cervezas que le gustan a Misato Katsuragi.
+--create table gusta (
+--	bebedore text,
+--	cerveza text
+--);
+
+--create table frecuenta (
+--	bebedore text,
+--	bar     text
+--);
+
+--create table sirve (
+--	bar     text,
+--	cerveza text
+--);
+
+SELECT DISTINCT bar
+FROM sirve s1
+WHERE NOT EXISTS (
+    SELECT cerveza
+    FROM gusta g
+    WHERE bebedore = 'Misato Katsuragi'
+      AND NOT EXISTS (
+          SELECT cerveza
+          FROM sirve s2
+          WHERE s2.bar = s1.bar
+            AND s2.cerveza = g.cerveza
+      )
+);
